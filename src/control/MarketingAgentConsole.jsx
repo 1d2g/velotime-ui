@@ -170,6 +170,8 @@ export default function MarketingAgentConsole() {
   const [liveSignals, setLiveSignals] = useState([]);
   const [liveScoreLedger, setLiveScoreLedger] = useState([]);
   const [liveRuns, setLiveRuns] = useState([]);
+  const [liveRecordingArchive, setLiveRecordingArchive] = useState([]);
+  const [recordingTrends, setRecordingTrends] = useState(null);
   const [weeklyPoints, setWeeklyPoints] = useState(0);
   const [weekKey, setWeekKey] = useState("");
   const [syncNotice, setSyncNotice] = useState("");
@@ -233,6 +235,8 @@ export default function MarketingAgentConsole() {
     setLiveSignals(Array.isArray(data.signals) ? data.signals : []);
     setLiveScoreLedger(Array.isArray(data.scoreLedger) ? data.scoreLedger : []);
     setLiveRuns(Array.isArray(data.runs) ? data.runs : []);
+    setLiveRecordingArchive(Array.isArray(data.recordingArchive) ? data.recordingArchive : []);
+    setRecordingTrends(data.recordingTrends || null);
     setWeeklyPoints(Number(data.weeklyPoints || 0));
     setWeekKey(data.weekKey || "");
   }, []);
@@ -2295,6 +2299,210 @@ export default function MarketingAgentConsole() {
               </div>
             </section>
           </div>
+
+          {/* Human Recording Qualitative Archive (Hydrogen -> Neon) */}
+          <section className="bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100">
+                  Human Recording Qualitative Archive (Hydrogen &rarr; Neon)
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Every filtered human PostHog session gets a Hydrogen cursory glance (curiosity, reading &amp; hover signals). Novel or engaged sessions escalate to Neon as n=1 cohort hypotheses.
+                </p>
+              </div>
+              <span className="text-[10px] font-mono uppercase px-2 py-1 bg-slate-100 dark:bg-zinc-800 border border-slate-300 dark:border-zinc-700 text-slate-600 dark:text-slate-400 shrink-0">
+                {liveRecordingArchive.length} Archived
+              </span>
+            </div>
+
+            {recordingTrends && recordingTrends.sampleSize > 0 && (
+              <div className="space-y-3">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="p-3 bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+                    <div className="text-[10px] font-mono uppercase text-slate-500">Archived Humans</div>
+                    <div className="text-lg font-black font-mono text-slate-900 dark:text-slate-100">
+                      {recordingTrends.sampleSize}
+                    </div>
+                  </div>
+                  <div className="p-3 bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+                    <div className="text-[10px] font-mono uppercase text-slate-500">Avg Curiosity</div>
+                    <div className="text-lg font-black font-mono text-slate-900 dark:text-slate-100">
+                      {recordingTrends.avgCuriosityScore}/100
+                    </div>
+                  </div>
+                  <div className="p-3 bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+                    <div className="text-[10px] font-mono uppercase text-slate-500">Neon-Elevated</div>
+                    <div className="text-lg font-black font-mono text-slate-900 dark:text-slate-100">
+                      {recordingTrends.elevatedCount}
+                    </div>
+                  </div>
+                  <div className="p-3 bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
+                    <div className="text-[10px] font-mono uppercase text-slate-500">Novel Sessions</div>
+                    <div className="text-lg font-black font-mono text-slate-900 dark:text-slate-100">
+                      {recordingTrends.novelCount}
+                    </div>
+                  </div>
+                </div>
+
+                {Array.isArray(recordingTrends.topQualitativeTags) &&
+                  recordingTrends.topQualitativeTags.length > 0 && (
+                    <div className="p-3 bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-1.5">
+                      <div className="text-[10px] font-mono uppercase text-slate-500">
+                        Cohort Qualitative Themes (count &ge; 2 highlighted as recurring trend)
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {recordingTrends.topQualitativeTags.map((item) => (
+                          <span
+                            key={item.tag}
+                            className={`px-2 py-0.5 text-[10px] font-mono border ${
+                              item.count >= 2
+                                ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white font-bold"
+                                : "bg-white dark:bg-zinc-900 text-slate-600 dark:text-slate-400 border-slate-300 dark:border-zinc-700"
+                            }`}
+                          >
+                            {item.tag} ({item.count})
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+              </div>
+            )}
+
+            {liveRecordingArchive.length === 0 ? (
+              <div className="p-4 bg-slate-50 dark:bg-zinc-950 border border-dashed border-slate-300 dark:border-zinc-700 text-xs text-slate-500">
+                No human PostHog recordings archived yet. The next pulse will automatically screen recent unarchived sessions with Hydrogen and elevate novel or interactive sessions to Neon.
+              </div>
+            ) : (
+              <div className="space-y-2.5 max-h-[34rem] overflow-y-auto">
+                {liveRecordingArchive.map((rec) => {
+                  const tags = Array.isArray(rec.qualitative_tags) ? rec.qualitative_tags : [];
+                  return (
+                    <div
+                      key={rec.recording_id}
+                      className="p-3.5 bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-2 text-xs"
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900">
+                            Curiosity: {rec.curiosity_score}/100
+                          </span>
+                          <span className="font-mono text-[10px] uppercase px-1.5 py-0.5 bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 text-slate-700 dark:text-slate-300">
+                            Retention: {rec.retention_signal}
+                          </span>
+                          <span
+                            className={`font-mono text-[10px] uppercase px-1.5 py-0.5 border ${
+                              rec.elevated_to_neon
+                                ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white font-bold"
+                                : "bg-white dark:bg-zinc-900 text-slate-500 border-slate-300 dark:border-zinc-700"
+                            }`}
+                          >
+                            {rec.elevated_to_neon ? "ELEVATED: NEON" : "HYDROGEN GLANCE"}
+                          </span>
+                          {rec.is_novel && (
+                            <span className="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
+                              NOVEL
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2 text-[10px] font-mono text-slate-500 shrink-0">
+                          <span>
+                            {rec.started_at ? new Date(rec.started_at).toLocaleString() : ""}
+                          </span>
+                          <a
+                            href={`https://us.posthog.com/project/527395/replay/${rec.recording_id}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline hover:text-slate-900 dark:hover:text-slate-200 font-semibold"
+                          >
+                            Replay
+                          </a>
+                        </div>
+                      </div>
+
+                      <div className="text-[11px] font-mono text-slate-600 dark:text-slate-400">
+                        {rec.traffic_source || "Direct"} &middot; {rec.device_summary || "Unknown"} &middot;{" "}
+                        {rec.duration_sec}s total / {rec.clicks} clicks / maxY {rec.max_scroll_y}px
+                      </div>
+
+                      {rec.hydrogen_summary && (
+                        <p className="text-slate-800 dark:text-slate-200 leading-relaxed">
+                          {rec.hydrogen_summary}
+                        </p>
+                      )}
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-slate-400">
+                        {rec.reading_pattern && (
+                          <div>
+                            <strong>Reading Pattern:</strong> {rec.reading_pattern}
+                          </div>
+                        )}
+                        {rec.hover_and_attention_notes && (
+                          <div>
+                            <strong>Hover &amp; Attention Notes:</strong> {rec.hover_and_attention_notes}
+                          </div>
+                        )}
+                      </div>
+
+                      {tags.length > 0 && (
+                        <div className="flex flex-wrap gap-1">
+                          {tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 text-slate-600 dark:text-slate-400"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      {rec.neon_analysis && (
+                        <details className="border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+                          <summary className="px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+                            Neon Deep Qualitative Analysis (n=1 hypothesis)
+                          </summary>
+                          <div className="px-2.5 pb-2.5 pt-1.5 border-t border-slate-200 dark:border-zinc-800 space-y-1.5 text-[11px] text-slate-600 dark:text-slate-400">
+                            {rec.neon_analysis.elevationReason && (
+                              <div>
+                                <strong>Elevation Trigger:</strong> {rec.neon_analysis.elevationReason}
+                              </div>
+                            )}
+                            {rec.neon_analysis.intentHypothesis && (
+                              <div>
+                                <strong>Intent Hypothesis:</strong> {rec.neon_analysis.intentHypothesis}
+                              </div>
+                            )}
+                            {Array.isArray(rec.neon_analysis.positiveSignals) &&
+                              rec.neon_analysis.positiveSignals.length > 0 && (
+                                <div>
+                                  <strong>Positive Signals:</strong>{" "}
+                                  {rec.neon_analysis.positiveSignals.join(" | ")}
+                                </div>
+                              )}
+                            {Array.isArray(rec.neon_analysis.frictionHypotheses) &&
+                              rec.neon_analysis.frictionHypotheses.length > 0 && (
+                                <div>
+                                  <strong>Friction Hypotheses (n=1):</strong>{" "}
+                                  {rec.neon_analysis.frictionHypotheses.join(" | ")}
+                                </div>
+                              )}
+                            {rec.neon_analysis.whatToWatchAcrossCohort && (
+                              <div>
+                                <strong>Cohort Watch Signal:</strong>{" "}
+                                {rec.neon_analysis.whatToWatchAcrossCohort}
+                              </div>
+                            )}
+                          </div>
+                        </details>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
         </div>
       )}
     </div>
