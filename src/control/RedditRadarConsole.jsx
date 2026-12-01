@@ -866,7 +866,11 @@ export default function RedditRadarConsole() {
   const handleAngleChange = (angle) => {
     setSelectedAngle(angle);
     if (activeThread) {
-      setDraftReply(buildReplyForAngle(activeThread, angle));
+      setDraftReply(
+        angle === "auto"
+          ? (activeThread.suggestedReply || buildReplyForAngle(activeThread, "auto"))
+          : buildReplyForAngle(activeThread, angle)
+      );
     }
   };
 
@@ -1218,6 +1222,43 @@ export default function RedditRadarConsole() {
               </button>
             </div>
 
+            {(activeThread.whyQueued || activeThread.snippet || (activeThread.painPoints && activeThread.painPoints.length > 0)) && (
+              <div className="p-3 bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  {activeThread.relevanceScore ? (
+                    <span className="px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider bg-slate-900 dark:bg-white text-white dark:text-slate-900">
+                      Fit {activeThread.relevanceScore}/10
+                    </span>
+                  ) : null}
+                  {activeThread.whyQueued && (
+                    <span className="text-xs font-medium text-slate-800 dark:text-slate-200">
+                      {activeThread.whyQueued}
+                    </span>
+                  )}
+                </div>
+                {Array.isArray(activeThread.painPoints) && activeThread.painPoints.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {activeThread.painPoints.map((pt, idx) => (
+                      <span
+                        key={idx}
+                        className="px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 text-slate-600 dark:text-zinc-300"
+                      >
+                        {pt}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {activeThread.snippet && (
+                  <div className="text-[11px] text-slate-600 dark:text-zinc-400 leading-relaxed border-t border-slate-200 dark:border-zinc-800 pt-2">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400 dark:text-zinc-500 mr-1.5">
+                      OP Post Excerpt:
+                    </span>
+                    <span className="line-clamp-3">{activeThread.snippet}</span>
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Reply Angle Switcher */}
             <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-zinc-800">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1368,6 +1409,11 @@ export default function RedditRadarConsole() {
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono">
                       <span className="font-bold text-slate-500 dark:text-zinc-500">#{index + 1}</span>
+                      {t.relevanceScore ? (
+                        <span className="px-1.5 py-0.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold">
+                          Fit {t.relevanceScore}/10
+                        </span>
+                      ) : null}
                       <span className="px-1.5 py-0.5 bg-slate-100 dark:bg-zinc-800 border border-slate-300 dark:border-zinc-700 text-slate-700 dark:text-slate-300 font-semibold">
                         r/{t.subreddit}
                       </span>
@@ -1381,6 +1427,11 @@ export default function RedditRadarConsole() {
                     <div className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">
                       {t.title}
                     </div>
+                    {t.whyQueued && (
+                      <div className="text-[11px] text-slate-500 dark:text-zinc-400 truncate">
+                        {t.whyQueued}
+                      </div>
+                    )}
                   </div>
 
                   <div className="flex items-center gap-1.5 shrink-0">
