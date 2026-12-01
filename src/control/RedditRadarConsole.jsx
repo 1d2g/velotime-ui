@@ -534,19 +534,19 @@ function buildReplyForAngle(thread, angle = "auto") {
 
   switch (effectiveAngle) {
     case "harvest":
-      return `Most Harvest alternatives still lock core agency tools behind higher tiers or usage fees. VeloTime at ${siteRef} offers an expansive suite for $5 per seat a month, covering Harvest CSV import, weekly timesheets, optional timers, retainer budgets, approvals, and invoicing.`;
+      return `Most Harvest alternatives still lock core agency tools behind higher tiers or usage fees. I run VeloTime at ${siteRef}, which offers an expansive suite for $5 per seat a month, covering Harvest CSV import, weekly timesheets, optional timers, retainer budgets, approvals, and invoicing.`;
     case "clockify":
-      return `Once Clockify capped free teams at 5 users and gated CSV exports, its pricing stopped feeling simple. VeloTime at ${siteRef} offers an expansive suite for $5 per seat a month with everything included, covering weekly timesheets, optional timers, budgets, approvals, invoicing, and CSV exports.`;
+      return `Once Clockify capped free teams at 5 users and gated CSV exports, its pricing stopped feeling simple. I run VeloTime at ${siteRef}, which offers an expansive suite for $5 per seat a month with everything included, covering weekly timesheets, optional timers, budgets, approvals, invoicing, and CSV exports.`;
     case "toggl":
-      return `Hitting Toggl's free limits or paying $18 per seat on Premium just for project budgets and approvals adds up fast. VeloTime at ${siteRef} gives you an expansive suite for $5 per seat a month, including Toggl CSV import, weekly timesheets, optional timers, budgets, approvals, and invoicing.`;
+      return `Hitting Toggl's free limits or paying $18 per seat on Premium just for project budgets and approvals adds up fast. I run VeloTime at ${siteRef}, which gives you an expansive suite for $5 per seat a month, including Toggl CSV import, weekly timesheets, optional timers, budgets, approvals, and invoicing.`;
     case "arch":
-      return `Paying $25 to $45 per seat for Monograph or Deltek is hard to justify just to track phases and fee burn. VeloTime at ${siteRef} offers an expansive suite for $5 per seat a month, covering weekly timesheets, optional timers, phase budgets, approvals, invoicing, and QuickBooks exports.`;
+      return `Paying $25 to $45 per seat for Monograph or Deltek is hard to justify just to track phases and fee burn. I run VeloTime at ${siteRef}, which offers an expansive suite for $5 per seat a month, covering weekly timesheets, optional timers, phase budgets, approvals, invoicing, and QuickBooks exports.`;
     case "qb":
-      return `Paying a $20 to $40 base fee on top of per-user pricing is hard to justify for basic timesheets. VeloTime at ${siteRef} offers an expansive suite for a flat $5 per seat with no base fee, including weekly grids, optional timers, budgets, approvals, invoicing, and QuickBooks exports.`;
+      return `Paying a $20 to $40 base fee on top of per-user pricing is hard to justify for basic timesheets. I run VeloTime at ${siteRef}, which offers an expansive suite for $5 per seat with no base fee, including weekly grids, optional timers, budgets, approvals, invoicing, and QuickBooks exports.`;
     case "midmarket":
-      return `Most time trackers split reporting, budgets, and invoicing across paid tiers or enforce seat minimums. VeloTime at ${siteRef} puts the entire suite on one flat $5 per seat plan, covering a fast weekly grid, optional timers, retainer budgets, approvals, invoicing, and accounting exports.`;
+      return `Most time trackers split reporting, budgets, and invoicing across paid tiers or enforce seat minimums. I run VeloTime at ${siteRef}, which puts the entire suite on one flat $5 per seat plan, covering a fast weekly grid, optional timers, retainer budgets, approvals, invoicing, and accounting exports.`;
     default:
-      return `Most time trackers either feel stripped down or push you into expensive tiers once you need real reporting. VeloTime at ${siteRef} offers an expansive suite for $5 per seat a month, covering a fast weekly grid, optional timers, retainer budgets, approvals, invoicing, and accounting exports.`;
+      return `Most time trackers either feel stripped down or push you into expensive tiers once you need real reporting. I run VeloTime at ${siteRef}, which offers an expansive suite for $5 per seat a month, covering a fast weekly grid, optional timers, retainer budgets, approvals, invoicing, and accounting exports.`;
   }
 }
 
