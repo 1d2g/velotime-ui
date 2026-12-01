@@ -513,6 +513,9 @@ function detectTemplateAngle(thread) {
   if (/\b(quickbooks\s*time|qb\s*time|tsheets)\b/i.test(text) || sub === "quickbooks") {
     return "qb";
   }
+  if (/\b(bigtime|everhour|timecamp|timely|paymo|clicktime)\b/i.test(text)) {
+    return "midmarket";
+  }
   if (text.includes("clockify") || sub === "clockify") {
     return "clockify";
   }
@@ -531,17 +534,19 @@ function buildReplyForAngle(thread, angle = "auto") {
 
   switch (effectiveAngle) {
     case "harvest":
-      return `If you're moving off Harvest because of the Bending Spoons renewal hikes and usage caps (or tired of clicking modal dropdowns for every entry), I built VeloTime (${siteRef}) specifically for agencies switching off Harvest. It includes 1-click Harvest CSV import (preserves your clients, projects, tasks, and rates), a 10-second weekly keyboard grid + live timers, retainer burn bars, and 1-click invoicing for a flat $5/seat/month ($0 usage fees, 60-day free trial with 1-click Google sign-up).`;
+      return `Most Harvest alternatives still lock core agency tools behind higher tiers or usage fees. VeloTime at ${siteRef} offers an expansive suite for $5 per seat a month, covering Harvest CSV import, weekly timesheets, optional timers, retainer budgets, approvals, and invoicing.`;
     case "clockify":
-      return `Since Clockify tightened its free tier limits (5-user cap + locking CSV/Excel exports and billable rates behind paid tiers), a lot of small teams are moving to flatter options. I built VeloTime (${siteRef}) — flat $5/seat/month with all features included (60-day free trial via 1-click Google sign-up): 10-second weekly keyboard entry, optional live timers, retainer burn bars, and unrestricted CSV/PDF invoice exports.`;
+      return `Once Clockify capped free teams at 5 users and gated CSV exports, its pricing stopped feeling simple. VeloTime at ${siteRef} offers an expansive suite for $5 per seat a month with everything included, covering weekly timesheets, optional timers, budgets, approvals, invoicing, and CSV exports.`;
     case "toggl":
-      return `If you're hitting Toggl's free user limits or paying $18/seat on Toggl Premium just to get project budgets and approvals, check out VeloTime (${siteRef}). Teams get both a 10-second Excel-style weekly keyboard grid and live timers, plus 1-click Toggl CSV import, real-time retainer burn tracking, and 1-click invoicing for a flat $5/seat/month (60-day free trial).`;
+      return `Hitting Toggl's free limits or paying $18 per seat on Premium just for project budgets and approvals adds up fast. VeloTime at ${siteRef} gives you an expansive suite for $5 per seat a month, including Toggl CSV import, weekly timesheets, optional timers, budgets, approvals, and invoicing.`;
     case "arch":
-      return `If your studio needs SD/DD/CD/CA phase tracking and live fee burn visibility without paying $25-$45/seat/month for Monograph, Deltek, or BQE Core, check out VeloTime (${siteRef}). Staff tab across active project phases for the whole week in ~10 seconds like Excel (plus optional timers), and principals get real-time phase fee burn bars, Asana/Slack sync, manager approvals, and 1-click QuickBooks exports for a flat $5/seat/month ($0 usage fees, 60-day free trial via 1-click Google sign-up).`;
+      return `Paying $25 to $45 per seat for Monograph or Deltek is hard to justify just to track phases and fee burn. VeloTime at ${siteRef} offers an expansive suite for $5 per seat a month, covering weekly timesheets, optional timers, phase budgets, approvals, invoicing, and QuickBooks exports.`;
     case "qb":
-      return `If you're fed up with QuickBooks Time / TSheets charging a $20-$40/mo base fee on top of $8-$10/user just to sync hours into QuickBooks, I built VeloTime (${siteRef}) as a lightweight flat-rate alternative ($5/seat/month, $0 base fee, $0 usage fees). Staff log their whole week in 10 seconds on an Excel-fast keyboard grid (or start/stop live timers), and approved entries sync directly with QuickBooks Online—60-day free trial with 1-click Google sign-up.`;
+      return `Paying a $20 to $40 base fee on top of per-user pricing is hard to justify for basic timesheets. VeloTime at ${siteRef} offers an expansive suite for a flat $5 per seat with no base fee, including weekly grids, optional timers, budgets, approvals, invoicing, and QuickBooks exports.`;
+    case "midmarket":
+      return `Most time trackers split reporting, budgets, and invoicing across paid tiers or enforce seat minimums. VeloTime at ${siteRef} puts the entire suite on one flat $5 per seat plan, covering a fast weekly grid, optional timers, retainer budgets, approvals, invoicing, and accounting exports.`;
     default:
-      return `If your team hates babysitting start/stop timers or outgrew fragile Excel timesheets, I built VeloTime (${siteRef}) around a 10-second weekly keyboard matrix (Tab/Enter across client projects + inline deliverable notes, plus optional timers), paired with live retainer burn bars, QuickBooks/Asana/Slack/Linear sync, manager approvals, and 1-click invoicing for a flat $5/seat/month (60-day free trial, 1-click Google sign-up).`;
+      return `Most time trackers either feel stripped down or push you into expensive tiers once you need real reporting. VeloTime at ${siteRef} offers an expansive suite for $5 per seat a month, covering a fast weekly grid, optional timers, retainer budgets, approvals, invoicing, and accounting exports.`;
   }
 }
 
@@ -581,7 +586,8 @@ const ANGLE_OPTIONS = [
   { id: "toggl", label: "Toggl Alternative" },
   { id: "arch", label: "Arch / Eng Phases" },
   { id: "qb", label: "QuickBooks Time" },
-  { id: "general", label: "10s Matrix General" }
+  { id: "midmarket", label: "Mid-Market Trackers" },
+  { id: "general", label: "General Suite" }
 ];
 
 export default function RedditRadarConsole() {
