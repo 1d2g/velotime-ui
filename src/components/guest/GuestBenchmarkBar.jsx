@@ -27,7 +27,7 @@ export default function GuestBenchmarkBar({
           <span className="text-slate-500 hidden md:inline">•</span>
           <span className="text-slate-300 text-xs hidden md:inline flex items-center gap-1">
             <ShieldCheck className="w-3 h-3 text-emerald-400 inline" />
-            14-Day Free Cloud Trial (No Credit Card)
+            60-Day Free Cloud Trial (No Credit Card)
           </span>
         </div>
 

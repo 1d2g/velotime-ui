@@ -67,7 +67,7 @@ export default function GuestReturnBanner({
             className="px-3 py-1 bg-rose-500 hover:bg-rose-600 text-white font-black text-xs transition-colors inline-flex items-center gap-1.5 shadow-sm cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5 text-white" />
-            <span>Deploy to Studio (14-Day Free Trial)</span>
+            <span>Deploy to Studio (60-Day Free Trial)</span>
             <ArrowRight className="w-3 h-3 text-white" />
           </button>
 
