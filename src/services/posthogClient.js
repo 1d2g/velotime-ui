@@ -18,7 +18,7 @@ export function isBotOrImpossibleViewport() {
   const ua = navigator.userAgent || "";
   const isBotUa =
     navigator.webdriver ||
-    /Google-AdWords-Express|AdsBot-Google|Googlebot|HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|Lighthouse|bingbot|AhrefsBot|SemrushBot|DotBot|MJ12bot|Bytespider|GPTBot|ClaudeBot|PerplexityBot|PetalBot|YandexBot|Baiduspider|facebookexternalhit|LinkedInBot|Slackbot|Twitterbot|UptimeRobot|Pingdom|Datadog|BetterStack|Checkly|StatusCake/i.test(
+    /Google-AdWords-Express|AdsBot-Google|Googlebot|pageburst|Google-InspectionTool|Storebot-Google|HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|Lighthouse|bingbot|AhrefsBot|SemrushBot|DotBot|MJ12bot|Bytespider|GPTBot|ClaudeBot|PerplexityBot|PetalBot|YandexBot|Baiduspider|facebookexternalhit|LinkedInBot|Slackbot|Twitterbot|UptimeRobot|Pingdom|Datadog|BetterStack|Checkly|StatusCake/i.test(
       ua
     );
   const isFramelessHeadlessVm =
